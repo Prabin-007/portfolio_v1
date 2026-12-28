@@ -1,0 +1,192 @@
+/* Design tokens — "alive and clean" on black.
+   Warm gold accent on a true-black base, rounded elevated surfaces. */
+
+:root {
+  --bg: #050506;          /* near-true black */
+  --surface: #0f1013;     /* card */
+  --surface-2: #16181c;   /* raised / fields hover */
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.17);
+
+  --text: #ededf0;
+  --muted: #9a9ca3;
+
+  --gold: #b7f06a;        /* primary accent (lime green) */
+  --gold-bright: #c9f78c;
+  --green: #7ee08a;       /* playful pop (gaming invader) */
+
+  --font-display: 'Anton', Impact, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', Consolas, monospace;
+
+  --radius: 14px;
+  --radius-sm: 10px;
+
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+/* Smooth jumps from the nav, off for reduced-motion. */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+#about, #projects, #skills, #education, #hobbies, #contact { scroll-margin-top: 82px; }
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+/* A faint twinkling star field behind everything. */
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-repeat: no-repeat;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, rgba(183, 240, 106, 0.5), transparent),
+    radial-gradient(1.5px 1.5px at 78% 12%, rgba(183, 240, 106, 0.35), transparent),
+    radial-gradient(1.5px 1.5px at 35% 30%, rgba(255, 255, 255, 0.22), transparent),
+    radial-gradient(2px 2px at 62% 46%, rgba(183, 240, 106, 0.3), transparent),
+    radial-gradient(1.5px 1.5px at 22% 60%, rgba(255, 255, 255, 0.18), transparent),
+    radial-gradient(1.5px 1.5px at 88% 66%, rgba(183, 240, 106, 0.32), transparent),
+    radial-gradient(1.5px 1.5px at 48% 80%, rgba(255, 255, 255, 0.16), transparent),
+    radial-gradient(2px 2px at 8% 86%, rgba(183, 240, 106, 0.25), transparent);
+  animation: twinkle 7s ease-in-out infinite alternate;
+}
+@keyframes twinkle { from { opacity: 0.55; } to { opacity: 1; } }
+
+/* Everything readable sits above the stars. */
+.page { position: relative; z-index: 1; }
+
+a { color: var(--gold); text-underline-offset: 3px; }
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.skip-link { position: absolute; left: -999px; top: 0; }
+.skip-link:focus {
+  left: 1rem; top: 1rem;
+  background: var(--gold);
+  color: #15120a;
+  padding: 0.5rem 1rem;
+  z-index: 200;
+  border-radius: var(--radius-sm);
+}
+
+/* ---------- Section scaffolding ---------- */
+.section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 6.5rem 1.5rem;
+}
+.head { margin-bottom: 2.4rem; }
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.1rem, 6vw, 3.4rem);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--text);
+  margin: 0;
+  line-height: 1;
+}
+.section-blurb {
+  color: var(--muted);
+  font-size: 1.05rem;
+  margin: 0.6rem 0 0;
+  max-width: 56ch;
+}
+
+/* ---------- Surfaces ---------- */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.7rem 1.8rem;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 16px 40px rgba(0, 0, 0, 0.4);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+.panel:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 20px 50px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(183, 240, 106, 0.12);
+}
+
+/* ---------- Chips ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.25rem; }
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.4rem 0.85rem;
+}
+.tag::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex: none;
+}
+/* chips that carry a brand logo drop the dot */
+.tag--icon::before { display: none; }
+.tech-ic { display: block; flex: none; }
+
+/* social links with a logo */
+.socials { flex-wrap: wrap; }
+.sociallink {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--gold);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+.sociallink:hover { color: var(--gold-bright); }
+
+/* ---------- Buttons ---------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1rem;
+  color: #15120a;
+  background: var(--gold);
+  padding: 0.85rem 1.8rem;
+  border: 0;
+  border-radius: 999px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 150ms ease, transform 120ms ease;
+}
+.button:hover { background: var(--gold-bright); }
+.button:active { transform: translateY(1px); }
+.button:disabled { opacity: 0.6; cursor: default; }

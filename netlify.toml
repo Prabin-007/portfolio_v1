@@ -1,0 +1,10 @@
+# Netlify build settings. Netlify reads this file from the repo root.
+# Vercel users: the same Vite build works there with no changes; Vercel detects Vite automatically.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Pin the Node major version so builds do not change under you.
+  NODE_VERSION = "22"

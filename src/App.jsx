@@ -1,0 +1,34 @@
+import Nav from './components/Nav.jsx'
+import Hero from './components/Hero.jsx'
+import WebSlinger from './components/WebSlinger.jsx'
+import Villain from './components/Villain.jsx'
+import LevelMap from './components/LevelMap.jsx'
+import ScrollTop from './components/ScrollTop.jsx'
+import { About, Contact, Education, Hobbies, Projects, Skills } from './components/Sections.jsx'
+
+// Top-level page. A faint star layer sits behind everything; the pixel
+// web-slinger hangs over the top corner and guides you as you scroll.
+export default function App() {
+  return (
+    <>
+      <div className="stars" aria-hidden="true" />
+      <LevelMap />
+      <WebSlinger />
+      <Villain />
+      <a className="skip-link" href="#main">Skip to content</a>
+      <div className="page">
+        <Nav />
+        <Hero />
+        <main id="main">
+          <About />
+          <Projects />
+          <Skills />
+          <Education />
+          <Hobbies />
+          <Contact />
+        </main>
+      </div>
+      <ScrollTop />
+    </>
+  )
+}

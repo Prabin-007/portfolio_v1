@@ -1,0 +1,92 @@
+/* LevelMap — the Angry-Birds-style level trail background.
+   Everything here is a BACKGROUND: it lives at z-index 0 (behind `.page`),
+   never takes pointer events, and the trail/nodes are kept low-opacity so the
+   near-black base stays dominant and text/cards remain fully legible.
+   The lime accent (var(--gold)) is reused for the trail glow and nodes. */
+
+.levelmap {
+  position: absolute;      /* sized to full document height; scrolls with page */
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 0;              /* same band as .stars, below .page (z-index 1) */
+  pointer-events: none;    /* never blocks clicks/selection on content */
+  overflow: hidden;        /* clip the flags/character at the edges */
+}
+
+/* ---- The winding trail ---- */
+.levelmap__trail {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.levelmap__path {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 2 11;  /* dashed "trail" look */
+  opacity: 0.22;           /* faint so black dominates */
+  filter: drop-shadow(0 0 3px rgba(183, 240, 106, 0.3));
+}
+
+/* ---- Level nodes (ring + dot + little flag) ---- */
+.levelmap__ring {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.5;
+  opacity: 0.45;
+}
+.levelmap__dot {
+  fill: var(--gold);
+  opacity: 0.7;
+}
+.levelmap__pole {
+  stroke: var(--gold);
+  stroke-width: 1.5;
+  opacity: 0.5;
+}
+.levelmap__flag {
+  fill: var(--gold);
+  opacity: 0.55;
+}
+
+/* ---- The traveling pixel explorer ---- */
+.levelmap__hero {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 34px;
+  will-change: transform;  /* promoted; only transform is animated */
+}
+.levelmap__sprite {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
+}
+
+/* Brief, subtle hop when the explorer reaches a node with side characters.
+   Lives on the inner wrapper so it never clobbers the position transform. */
+.levelmap__hop.is-react {
+  animation: lm-hop 0.5s ease;
+}
+@keyframes lm-hop {
+  0% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-7px) scale(1.08, 0.94); }
+  70% { transform: translateY(0) scale(0.96, 1.04); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+/* Cheap on small screens: hide the traveling character (the web-slinger
+   already hides under 860px; the trail itself stays as faint decoration). */
+@media (max-width: 700px) {
+  .levelmap__hero { display: none; }
+}
+
+/* Reduced motion: the trail + nodes still show (they just scroll with the
+   page), but the component runs no scroll loop and the hop is suppressed. */
+@media (prefers-reduced-motion: reduce) {
+  .levelmap__hop.is-react { animation: none; }
+}

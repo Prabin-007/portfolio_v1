@@ -1,0 +1,308 @@
+import { useState } from 'react'
+import { contact, education, hobbies, profile, projects, skills } from '../content/profile.js'
+import Pixel from './Pixel.jsx'
+
+// Brand logos come from the Simple Icons CDN (no dependency). Map a label to
+// its slug; anything not listed just shows the little accent dot instead.
+const SLUGS = {
+  c: 'c', 'c++': 'cplusplus', python: 'python', javascript: 'javascript', typescript: 'typescript',
+  react: 'react', sveltekit: 'svelte', tailwind: 'tailwindcss', vite: 'vite', html: 'html5', css: 'css',
+  'node.js': 'nodedotjs', express: 'express', fastapi: 'fastapi',
+  mongodb: 'mongodb', mysql: 'mysql', supabase: 'supabase', firebase: 'firebase', prisma: 'prisma', postgresql: 'postgresql',
+  git: 'git', linux: 'linux', postman: 'postman', ollama: 'ollama',
+  github: 'github', linkedin: 'linkedin', leetcode: 'leetcode', codeforces: 'codeforces',
+}
+// Logos that are near-black get forced to a light colour so they read on black.
+const DARK = new Set(['express', 'prisma', 'ollama', 'github'])
+function iconUrl(name) {
+  const slug = SLUGS[name.toLowerCase()]
+  if (!slug) return null
+  return `https://cdn.simpleicons.org/${slug}` + (DARK.has(slug) ? '/e6e6e6' : '')
+}
+
+// A tech chip, with a brand logo when we have one.
+function Chip({ label }) {
+  const url = iconUrl(label)
+  return (
+    <span className={`tag ${url ? 'tag--icon' : ''}`}>
+      {url && (
+        <img className="tech-ic" src={url} alt="" width="15" height="15" loading="lazy"
+          onError={(e) => e.currentTarget.remove()} />
+      )}
+      {label}
+    </span>
+  )
+}
+
+// --- Small shared pieces -----------------------------------------------------
+
+// A section heading plus a short description, the "clean editorial" header.
+function Head({ id, title, blurb }) {
+  return (
+    <div className="head">
+      <h2 id={`${id}-title`} className="section-title">{title}</h2>
+      {blurb && <p className="section-blurb">{blurb}</p>}
+    </div>
+  )
+}
+
+// Line icons for the skill group tiles.
+const GROUP_ICONS = {
+  code: <path d="M8 9l-3 3 3 3M16 9l3 3-3 3" />,
+  window: (
+    <>
+      <rect x="4" y="5" width="16" height="14" rx="2" />
+      <path d="M4 9.5h16" />
+    </>
+  ),
+  server: (
+    <>
+      <rect x="4" y="5" width="16" height="6" rx="1.5" />
+      <rect x="4" y="13" width="16" height="6" rx="1.5" />
+      <path d="M7.5 8h.01M7.5 16h.01" />
+    </>
+  ),
+  database: (
+    <>
+      <ellipse cx="12" cy="6" rx="7" ry="3" />
+      <path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6" />
+      <path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3" />
+    </>
+  ),
+  tool: <path d="M15 7a3.5 3.5 0 0 0-4.6 4.6L4 18l2 2 6.4-6.4A3.5 3.5 0 0 0 17 9l-2.3 2.3-1.7-1.7L15.3 7z" />,
+}
+function GroupIcon({ name }) {
+  return (
+    <svg className="tile__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {GROUP_ICONS[name]}
+    </svg>
+  )
+}
+
+// Pixel sprites for the hobby cards.
+const INVADER = [
+  '..X.....X..',
+  '...X...X...',
+  '..XXXXXXX..',
+  '.XX.XXX.XX.',
+  'XXXXXXXXXXX',
+  'X.XXXXXXX.X',
+  'X.X.....X.X',
+  '...XX.XX...',
+]
+const FILM = [
+  'XXXXXXXXXXXX',
+  'XoXoXoXoXoXX',
+  'XFFFFFFFFFFX',
+  'XFFFFFFFFFFX',
+  'XFFFFFFFFFFX',
+  'XoXoXoXoXoXX',
+  'XXXXXXXXXXXX',
+]
+
+// --- Sections ----------------------------------------------------------------
+
+export function About() {
+  return (
+    <section id="about" className="section" aria-labelledby="about-title">
+      <Head id="about" title="About" blurb="A quick introduction." />
+      <div className="panel panel--wide">
+        {profile.bio.map((para) => (
+          <p key={para}>{para}</p>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+export function Projects() {
+  return (
+    <section id="projects" className="section" aria-labelledby="projects-title">
+      <Head id="projects" title="Projects" blurb="A few things I have designed and built." />
+      <div className="grid">
+        {projects.map((p) => (
+          <article key={p.title} className="panel">
+            <h3 className="card__title">{p.title}</h3>
+            <p>{p.description}</p>
+            <div className="chips">
+              {p.tags.map((t) => (
+                <Chip key={t} label={t} />
+              ))}
+            </div>
+            <div className="card__links">
+              {p.repo && (
+                <a href={p.repo} target="_blank" rel="noreferrer">Repository</a>
+              )}
+              {p.demo && (
+                <a href={p.demo} target="_blank" rel="noreferrer">Live demo</a>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+export function Skills() {
+  return (
+    <section id="skills" className="section" aria-labelledby="skills-title">
+      <Head id="skills" title="Skills" blurb="The languages, frameworks and tools I work with." />
+      <div className="grid">
+        {skills.map((s) => (
+          <div key={s.group} className="panel">
+            <div className="skill-head">
+              <span className="tile"><GroupIcon name={s.icon} /></span>
+              <h3 className="card__title">{s.group}</h3>
+              <span className="skill-count">{String(s.items.length).padStart(2, '0')}</span>
+            </div>
+            <div className="chips">
+              {s.items.map((item) => (
+                <Chip key={item} label={item} />
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+export function Education() {
+  return (
+    <section id="education" className="section" aria-labelledby="education-title">
+      <Head id="education" title="Education" blurb="Where I am studying." />
+      <ol className="timeline">
+        {education.map((e) => (
+          <li key={e.period + e.title} className="timeline__item">
+            <p className="timeline__period">{e.period}</p>
+            <h3 className="card__title">
+              {e.title} <span className="muted">· {e.place}</span>
+            </h3>
+            <p>{e.text}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )
+}
+
+export function Hobbies() {
+  return (
+    <section id="hobbies" className="section" aria-labelledby="hobbies-title">
+      <Head id="hobbies" title="Hobbies" blurb="What I get up to away from the keyboard." />
+      <div className="grid">
+        {hobbies.map((h) => (
+          <div key={h.title} className="panel hobby">
+            <span className="hobby__icon">
+              {h.kind === 'gaming' ? (
+                <Pixel rows={INVADER} colors={{ X: '#7ee08a' }} className="hobby__pixel" title="Pixel space invader" />
+              ) : (
+                <Pixel rows={FILM} colors={{ X: '#6b7078', o: '#050506', F: '#c8a24b' }} className="hobby__pixel" title="Pixel film strip" />
+              )}
+            </span>
+            <div>
+              <h3 className="card__title">{h.title}</h3>
+              <p>{h.text}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+export function Contact() {
+  const key = contact.web3formsKey
+  const [status, setStatus] = useState('idle') // idle | sending | success | error
+  const [msg, setMsg] = useState('')
+
+  async function onSubmit(e) {
+    e.preventDefault()
+    const form = e.currentTarget
+    const data = new FormData(form)
+    const name = (data.get('name') || '').toString().trim()
+    const email = (data.get('email') || '').toString().trim()
+    const message = (data.get('message') || '').toString().trim()
+
+    if (!name || !email || !message) {
+      setStatus('error'); setMsg('Please fill in your name, email and a message.'); return
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setStatus('error'); setMsg('That email address does not look right.'); return
+    }
+    if (!key) {
+      setStatus('error'); setMsg('The form is not connected yet — add a Web3Forms key in profile.js.'); return
+    }
+
+    setStatus('sending'); setMsg('')
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: data })
+      const json = await res.json()
+      if (json.success) {
+        setStatus('success'); setMsg('Message sent — thanks, I will get back to you.'); form.reset()
+      } else {
+        setStatus('error'); setMsg(json.message || 'Something went wrong. Please try again.')
+      }
+    } catch {
+      setStatus('error'); setMsg('Network error — please try again.')
+    }
+  }
+
+  return (
+    <section id="contact" className="section" aria-labelledby="contact-title">
+      <Head id="contact" title="Contact" blurb="Have something to build or talk about? Drop a line." />
+      <div className="contact">
+        <form className="form panel" onSubmit={onSubmit} noValidate>
+          <input type="hidden" name="access_key" value={key} />
+          <input type="hidden" name="subject" value="New message from your portfolio" />
+          {/* honeypot — real people leave this empty */}
+          <input type="checkbox" name="botcheck" className="sr-only" tabIndex={-1} autoComplete="off" />
+
+          <div className="field">
+            <label htmlFor="cf-name">Name</label>
+            <input id="cf-name" name="name" type="text" autoComplete="name" placeholder="Your name" />
+          </div>
+          <div className="field">
+            <label htmlFor="cf-email">Email</label>
+            <input id="cf-email" name="email" type="email" autoComplete="email" placeholder="you@example.com" />
+          </div>
+          <div className="field">
+            <label htmlFor="cf-message">Message</label>
+            <textarea id="cf-message" name="message" rows={5} placeholder="What's on your mind?"></textarea>
+          </div>
+
+          <button className="button" type="submit" disabled={status === 'sending'}>
+            {status === 'sending' ? 'Sending…' : 'Send message'}
+          </button>
+          <p className={`form__status form__status--${status}`} role="status" aria-live="polite">{msg}</p>
+          {!key && (
+            <p className="form__note">
+              To receive messages, add a free Web3Forms key in <code>profile.js</code>.
+            </p>
+          )}
+        </form>
+
+        <aside className="contact__aside panel">
+          <p className="muted">Prefer email or socials?</p>
+          <p><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
+          <div className="card__links socials">
+            {profile.links.map((l) => {
+              const url = iconUrl(l.label)
+              return (
+                <a key={l.label} className="sociallink" href={l.url} target="_blank" rel="noreferrer">
+                  {url && (
+                    <img className="tech-ic" src={url} alt="" width="16" height="16" loading="lazy"
+                      onError={(e) => e.currentTarget.remove()} />
+                  )}
+                  {l.label}
+                </a>
+              )
+            })}
+          </div>
+        </aside>
+      </div>
+    </section>
+  )
+}
