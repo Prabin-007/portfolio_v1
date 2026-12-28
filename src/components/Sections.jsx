@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { contact, education, hobbies, profile, projects, skills } from '../content/profile.js'
+import { contact, education, exploring, hobbies, profile, projects, skills } from '../content/profile.js'
 import Pixel from './Pixel.jsx'
 
 // Brand logos come from the Simple Icons CDN (no dependency). Map a label to
@@ -10,7 +10,8 @@ const SLUGS = {
   'node.js': 'nodedotjs', express: 'express', fastapi: 'fastapi',
   mongodb: 'mongodb', mysql: 'mysql', supabase: 'supabase', firebase: 'firebase', prisma: 'prisma', postgresql: 'postgresql',
   git: 'git', linux: 'linux', postman: 'postman', ollama: 'ollama',
-  github: 'github', linkedin: 'linkedin', leetcode: 'leetcode', codeforces: 'codeforces',
+  github: 'github', leetcode: 'leetcode', codeforces: 'codeforces',
+  instagram: 'instagram', facebook: 'facebook',
 }
 // Logos that are near-black get forced to a light colour so they read on black.
 const DARK = new Set(['express', 'prisma', 'ollama', 'github'])
@@ -18,6 +19,32 @@ function iconUrl(name) {
   const slug = SLUGS[name.toLowerCase()]
   if (!slug) return null
   return `https://cdn.simpleicons.org/${slug}` + (DARK.has(slug) ? '/e6e6e6' : '')
+}
+
+// Brands the Simple Icons CDN no longer serves get an inline SVG instead.
+// (LinkedIn was removed from Simple Icons, so it 404s there.)
+const INLINE_ICONS = {
+  linkedin: {
+    color: '#0A66C2',
+    path: 'M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z',
+  },
+}
+// Renders a brand logo: inline SVG when we have one, else the CDN image.
+function BrandIcon({ label, size = 16 }) {
+  const inline = INLINE_ICONS[label.toLowerCase()]
+  if (inline) {
+    return (
+      <svg className="tech-ic" width={size} height={size} viewBox="0 0 24 24" fill={inline.color} aria-hidden="true">
+        <path d={inline.path} />
+      </svg>
+    )
+  }
+  const url = iconUrl(label)
+  if (!url) return null
+  return (
+    <img className="tech-ic" src={url} alt="" width={size} height={size} loading="lazy"
+      onError={(e) => e.currentTarget.remove()} />
+  )
 }
 
 // A tech chip, with a brand logo when we have one.
@@ -31,6 +58,30 @@ function Chip({ label }) {
       )}
       {label}
     </span>
+  )
+}
+
+// A single social/coding link with its brand logo.
+function ProfileLink({ label, url }) {
+  return (
+    <a className="sociallink" href={url} target="_blank" rel="noreferrer">
+      <BrandIcon label={label} size={16} />
+      {label}
+    </a>
+  )
+}
+
+// A labelled, vertically stacked list of profile links.
+function LinkGroup({ title, items }) {
+  return (
+    <div className="linkgroup">
+      <p className="linkgroup__label">{title}</p>
+      <ul className="linklist">
+        {items.map((l) => (
+          <li key={l.label}><ProfileLink label={l.label} url={l.url} /></li>
+        ))}
+      </ul>
+    </div>
   )
 }
 
@@ -169,6 +220,22 @@ export function Skills() {
   )
 }
 
+export function Exploring() {
+  return (
+    <section id="exploring" className="section" aria-labelledby="exploring-title">
+      <Head id="exploring" title="Exploring" blurb="What I'm digging into right now." />
+      <div className="grid">
+        {exploring.map((e) => (
+          <div key={e.title} className="panel">
+            <h3 className="card__title">{e.title}</h3>
+            <p>{e.text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
 export function Education() {
   return (
     <section id="education" className="section" aria-labelledby="education-title">
@@ -285,22 +352,10 @@ export function Contact() {
         </form>
 
         <aside className="contact__aside panel">
-          <p className="muted">Prefer email or socials?</p>
+          <p className="muted">Prefer email?</p>
           <p><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
-          <div className="card__links socials">
-            {profile.links.map((l) => {
-              const url = iconUrl(l.label)
-              return (
-                <a key={l.label} className="sociallink" href={l.url} target="_blank" rel="noreferrer">
-                  {url && (
-                    <img className="tech-ic" src={url} alt="" width="16" height="16" loading="lazy"
-                      onError={(e) => e.currentTarget.remove()} />
-                  )}
-                  {l.label}
-                </a>
-              )
-            })}
-          </div>
+          <LinkGroup title="Socials" items={profile.socials} />
+          <LinkGroup title="Coding profiles" items={profile.coding} />
         </aside>
       </div>
     </section>

@@ -15,7 +15,7 @@ import Pixel from './Pixel.jsx'
 // character is moved per frame (one GPU transform), throttled with rAF.
 
 // Sections in scroll order (ids live in App.jsx). `top` is the hero header.
-const IDS = ['top', 'about', 'projects', 'skills', 'education', 'hobbies', 'contact']
+const IDS = ['top', 'about', 'projects', 'skills', 'exploring', 'education', 'hobbies', 'contact']
 // Section whose node gets a tiny "reaction" when the explorer arrives (the
 // Hobbies level has its own side characters — the invader + filmstrip).
 const REACT_ID = 'hobbies'

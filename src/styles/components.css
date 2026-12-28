@@ -256,79 +256,58 @@
 
 .contact__aside { display: flex; flex-direction: column; gap: 0.6rem; }
 
-/* ---------- Pixel web-slinger ---------- */
+/* ---------- Pixel guide: a boy in a black hoodie (top-right corner) ---------- */
 .slinger {
   position: fixed;
-  top: 0;
-  right: 4vw;
-  width: 84px;
+  top: 74px; /* sits just below the nav bar so it never covers the links */
+  right: 2.5vw;
+  width: auto;
   z-index: 40;
   pointer-events: none;
 }
-.slinger__hang {
-  transform-origin: top center;
-  animation: sway 5s ease-in-out infinite alternate;
+.slinger__body { animation: hoodie-bob 4s ease-in-out infinite alternate; }
+.slinger__img {
+  height: 150px;
+  width: auto;
+  display: block;
+  image-rendering: pixelated; /* keep the pixel art crisp when scaled */
+  /* A steel rim (stacked drop-shadows) so the black hoodie/hair separate from
+     the near-black background, plus a soft ground shadow. */
+  filter:
+    drop-shadow(2px 0 0 #4a515a)
+    drop-shadow(-2px 0 0 #4a515a)
+    drop-shadow(0 2px 0 #4a515a)
+    drop-shadow(0 -2px 0 #4a515a)
+    drop-shadow(0 7px 11px rgba(0, 0, 0, 0.55));
 }
-/* single web strand, centred over the hero */
-.slinger__web {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 2px;
-  height: calc(120px + var(--sc, 0) * 36px);
-  background: linear-gradient(to bottom, rgba(183, 240, 106, 0), rgba(238, 242, 240, 0.6));
-}
-.slinger__body { margin-top: calc(120px + var(--sc, 0) * 36px); transition: margin-top 0.2s ease; }
-.slinger__sprite { width: 84px; height: auto; display: block; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6)); }
-.slinger__shot {
-  position: absolute;
-  top: calc(118px + var(--sc, 0) * 36px);
-  left: 54px;
-  width: 1px;
-  height: 64px;
-  background: linear-gradient(rgba(194, 56, 68, 0.8), transparent);
-  transform-origin: top;
-  transform: scaleY(0) rotate(22deg);
-  opacity: 0;
-}
-.slinger__shot.is-fire { animation: shot 0.5s ease-out; }
 
+/* pixelated speech box, to the left of the guide (friendly green frame) */
 .slinger__bubble {
   position: absolute;
-  top: calc(118px + var(--sc, 0) * 36px);
-  right: 98px;
+  top: 46px;
+  right: 104px;
   width: max-content;
-  max-width: 210px;
-  background: var(--surface-2);
-  border: 1px solid var(--border-strong);
-  border-radius: 10px;
-  padding: 0.5rem 0.7rem;
+  max-width: 190px;
+  background: #0b0e0b;
+  color: #d7f3bd;
+  border: 2px solid var(--gold);
+  padding: 0.5rem 0.6rem;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  line-height: 1.5;
-  color: var(--text);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  font-size: 0.66rem;
+  line-height: 1.55;
+  box-shadow: 3px 3px 0 0 rgba(0, 0, 0, 0.7);
   animation: bubble-in 0.3s ease both;
 }
 .slinger__bubble::after {
   content: '';
   position: absolute;
-  top: 14px;
-  right: -6px;
-  width: 10px; height: 10px;
-  background: var(--surface-2);
-  border-right: 1px solid var(--border-strong);
-  border-top: 1px solid var(--border-strong);
-  transform: rotate(45deg);
+  top: 13px;
+  right: -8px;
+  width: 7px; height: 7px;
+  background: var(--gold);
 }
 
-@keyframes sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
-@keyframes shot {
-  0% { transform: scaleY(0) rotate(18deg); opacity: 0.8; }
-  60% { transform: scaleY(1) rotate(18deg); opacity: 0.8; }
-  100% { transform: scaleY(1) rotate(18deg); opacity: 0; }
-}
+@keyframes hoodie-bob { from { transform: translateY(0); } to { transform: translateY(4px); } }
 @keyframes bubble-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 
 @media (max-width: 860px) { .slinger { display: none; } }
@@ -356,31 +335,63 @@
 .scrolltop.is-show { opacity: 1; transform: none; pointer-events: auto; }
 .scrolltop:hover { background: var(--surface); color: var(--gold-bright); }
 
-/* ---------- Pixel villain (lurks bottom-left, deep in the page) ---------- */
+/* ---------- Ally: the snow leopard (prowls in bottom-left, deep in page) ---------- */
 .villain {
   position: fixed;
-  left: 2.5vw;
-  bottom: 6px;
-  width: 92px;
+  left: 1.5vw;
+  bottom: 0;
+  width: auto;
   z-index: 40;
   pointer-events: none;
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.5s ease, transform 0.5s ease;
+  transform: translateY(28px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
 }
-.villain.is-show { opacity: 0.96; transform: none; }
-.villain__float { animation: float 4s ease-in-out infinite alternate; }
-.villain__sprite {
-  width: 92px;
-  height: auto;
+.villain.is-show { opacity: 1; transform: none; }
+.villain__float { animation: float 5s ease-in-out infinite alternate; }
+.villain__img {
+  position: absolute;
+  height: 100px;
+  bottom: 20px;
+  width: auto;
   display: block;
-  filter: drop-shadow(0 0 10px rgba(183, 240, 106, 0.3));
+  image-rendering: pixelated;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.6));
 }
-@keyframes float { from { transform: translateY(0); } to { transform: translateY(-8px); } }
+@keyframes float { from { transform: translateY(0); } to { transform: translateY(-7px); } }
 @media (max-width: 860px) { .villain { display: none; } }
+
+/* ---------- Ally speech box (pixel, gold "legendary" frame) ---------- */
+.villain__bubble {
+  position: absolute;
+  left: 140px;
+  bottom: 80px;
+  width: max-content;
+  max-width: 215px;
+  background: #0e0b06;
+  color: #ffe6b0;
+  border: 2px solid #e8b84e;
+  padding: 0.5rem 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+  line-height: 1.55;
+  box-shadow: 3px 3px 0 0 rgba(0, 0, 0, 0.7);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.4s ease 0.3s, transform 0.4s ease 0.3s;
+}
+.villain.is-show .villain__bubble { opacity: 1; transform: none; }
+.villain__bubble::after {
+  content: '';
+  position: absolute;
+  left: -8px;
+  bottom: 16px;
+  width: 7px; height: 7px;
+  background: #e8b84e;
+}
 
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; }
-  .slinger__shot { display: none; }
 }

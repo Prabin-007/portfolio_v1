@@ -32,7 +32,7 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
-#about, #projects, #skills, #education, #hobbies, #contact { scroll-margin-top: 82px; }
+#about, #projects, #skills, #exploring, #education, #hobbies, #contact { scroll-margin-top: 82px; }
 
 .sr-only {
   position: absolute;
@@ -158,17 +158,34 @@ a { color: var(--gold); text-underline-offset: 3px; }
 .tag--icon::before { display: none; }
 .tech-ic { display: block; flex: none; }
 
-/* social links with a logo */
-.socials { flex-wrap: wrap; }
+/* social / coding links with a logo, in stacked labelled groups */
 .sociallink {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   color: var(--gold);
   text-decoration: none;
   font-size: 0.95rem;
 }
 .sociallink:hover { color: var(--gold-bright); }
+
+.linkgroup { margin-top: 1.1rem; }
+.linkgroup__label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  margin: 0 0 0.6rem;
+}
+.linklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
 
 /* ---------- Buttons ---------- */
 .button {

@@ -11,9 +11,15 @@ export const profile = {
     'Away from product work I spend time on data structures and competitive programming, which keeps the problem-solving sharp. Based in Tinsukia, Assam.',
   ],
   email: 'prabinprasad08@gmail.com',
-  links: [
-    { label: 'GitHub', url: 'https://github.com/Prabin-007' },
+  // Social profiles — shown as their own stacked list in Contact.
+  socials: [
     { label: 'LinkedIn', url: 'https://linkedin.com/in/prabin-prasad-802225320' },
+    { label: 'Instagram', url: 'https://instagram.com/prabin.011' },
+    { label: 'Facebook', url: 'https://www.facebook.com/prabin.prasad.79/' },
+  ],
+  // Coding profiles — their own stacked list.
+  coding: [
+    { label: 'GitHub', url: 'https://github.com/Prabin-007' },
     { label: 'LeetCode', url: 'https://leetcode.com/u/Prabin-007' },
     { label: 'Codeforces', url: 'https://codeforces.com/profile/prabin.nits' },
   ],
@@ -96,5 +102,25 @@ export const hobbies = [
     kind: 'cinema',
     title: 'Cinephile',
     text: 'A dedicated film watcher. I pay attention to how stories are built, shot and paced, and borrow that sense of craft in what I make.',
+  },
+]
+
+// Things I'm currently learning / going deeper on.
+export const exploring = [
+  {
+    title: 'Cybersecurity',
+    text: 'Digging into security fundamentals — how systems break, and how to defend them.',
+  },
+  {
+    title: 'Machine Learning',
+    text: 'Working through the maths and the models behind ML, from the ground up.',
+  },
+  {
+    title: 'System Design',
+    text: 'Studying how large systems are architected to scale and stay reliable.',
+  },
+  {
+    title: 'Problem solving',
+    text: 'Sharpening algorithms with regular practice on LeetCode, Codeforces and CodeChef.',
   },
 ]

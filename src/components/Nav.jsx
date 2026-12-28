@@ -7,6 +7,7 @@ const SECTIONS = [
   { id: 'about', label: 'About' },
   { id: 'projects', label: 'Projects' },
   { id: 'skills', label: 'Skills' },
+  { id: 'exploring', label: 'Exploring' },
   { id: 'education', label: 'Education' },
   { id: 'hobbies', label: 'Hobbies' },
   { id: 'contact', label: 'Contact' },
@@ -16,19 +17,33 @@ export default function Nav() {
   const [active, setActive] = useState('') // id of the section in view
   const [open, setOpen] = useState(false) // mobile menu open?
 
-  // Highlight the link for whichever section is near the middle of the screen.
+  // Highlight the current section deterministically: the last section whose top
+  // has passed the viewport's upper-middle line (reliable where a thin
+  // IntersectionObserver band can get "stuck" on one section).
   useEffect(() => {
-    const els = SECTIONS.map((s) => document.getElementById(s.id)).filter(Boolean)
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) setActive(e.target.id)
-        })
-      },
-      { rootMargin: '-45% 0px -50% 0px' },
-    )
-    els.forEach((el) => observer.observe(el))
-    return () => observer.disconnect()
+    const ids = SECTIONS.map((s) => s.id)
+    const pick = () => {
+      const mid = window.scrollY + window.innerHeight * 0.4
+      let current = ''
+      for (const id of ids) {
+        const el = document.getElementById(id)
+        if (el && el.getBoundingClientRect().top + window.scrollY <= mid) current = id
+      }
+      setActive(current)
+    }
+    let ticking = false
+    const onScroll = () => {
+      if (ticking) return
+      ticking = true
+      requestAnimationFrame(() => { pick(); ticking = false })
+    }
+    pick()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
   }, [])
 
   return (
