@@ -255,6 +255,7 @@
 .form__note code { color: var(--gold); font-family: var(--font-mono); }
 
 .contact__aside { display: flex; flex-direction: column; gap: 0.6rem; }
+.contact__resume { align-self: flex-start; margin: 0.4rem 0 0.2rem; }
 
 /* ---------- Pixel guide: a boy in a black hoodie (top-right corner) ---------- */
 .slinger {

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { contact, education, experience, exploring, hobbies, profile, projects, skills } from '../content/profile.js'
+import { education, experience, exploring, hobbies, profile, projects, skills } from '../content/profile.js'
 import Pixel from './Pixel.jsx'
 
 // Brand logos come from the Simple Icons CDN (no dependency). Map a label to
@@ -314,7 +314,6 @@ export function Hobbies() {
 }
 
 export function Contact() {
-  const key = contact.web3formsKey
   const [status, setStatus] = useState('idle') // idle | sending | success | error
   const [msg, setMsg] = useState('')
 
@@ -332,15 +331,24 @@ export function Contact() {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       setStatus('error'); setMsg('That email address does not look right.'); return
     }
-    if (!key) {
-      setStatus('error'); setMsg('The form is not connected yet — add a Web3Forms key in profile.js.'); return
-    }
 
     setStatus('sending'); setMsg('')
     try {
-      const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: data })
+      // FormSubmit relays the message to profile.email — no API key or server needed.
+      const res = await fetch(`https://formsubmit.co/ajax/${profile.email}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name,
+          email,
+          message,
+          _subject: 'New message from your portfolio',
+          _template: 'table',
+          _honey: (data.get('_honey') || '').toString(),
+        }),
+      })
       const json = await res.json()
-      if (json.success) {
+      if (json.success === true || json.success === 'true') {
         setStatus('success'); setMsg('Message sent — thanks, I will get back to you.'); form.reset()
       } else {
         setStatus('error'); setMsg(json.message || 'Something went wrong. Please try again.')
@@ -355,10 +363,8 @@ export function Contact() {
       <Head id="contact" title="Contact" blurb="Have something to build or talk about? Drop a line." />
       <div className="contact">
         <form className="form panel" onSubmit={onSubmit} noValidate>
-          <input type="hidden" name="access_key" value={key} />
-          <input type="hidden" name="subject" value="New message from your portfolio" />
           {/* honeypot — real people leave this empty */}
-          <input type="checkbox" name="botcheck" className="sr-only" tabIndex={-1} autoComplete="off" />
+          <input type="text" name="_honey" className="sr-only" tabIndex={-1} autoComplete="off" />
 
           <div className="field">
             <label htmlFor="cf-name">Name</label>
@@ -377,18 +383,15 @@ export function Contact() {
             {status === 'sending' ? 'Sending…' : 'Send message'}
           </button>
           <p className={`form__status form__status--${status}`} role="status" aria-live="polite">{msg}</p>
-          {!key && (
-            <p className="form__note">
-              To receive messages, add a free Web3Forms key in <code>profile.js</code>.
-            </p>
-          )}
         </form>
 
         <aside className="contact__aside panel">
-          <p className="muted">Prefer email or a call?</p>
+          <p className="muted">Prefer email?</p>
           <p><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
-          {profile.phone && (
-            <p><a href={`tel:${profile.phone.replace(/\s/g, '')}`}>{profile.phone}</a></p>
+          {profile.resumeUrl && (
+            <a className="button contact__resume" href={profile.resumeUrl} target="_blank" rel="noreferrer">
+              Résumé
+            </a>
           )}
           <LinkGroup title="Socials" items={profile.socials} />
           <LinkGroup title="Coding profiles" items={profile.coding} />

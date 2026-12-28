@@ -11,7 +11,7 @@ export const profile = {
     'Away from product work I live in competitive programming — 1700+ on LeetCode, 2★ on CodeChef, and 800+ problems solved across platforms. Based in Tinsukia, Assam.',
   ],
   email: 'prabinprasad08@gmail.com',
-  phone: '+91 7002440146',
+  resumeUrl: '/resume.pdf',
   // Social profiles — shown as their own stacked list in Contact.
   socials: [
     { label: 'LinkedIn', url: 'https://linkedin.com/in/prabin-prasad-802225320' },
@@ -24,13 +24,6 @@ export const profile = {
     { label: 'LeetCode', url: 'https://leetcode.com/u/Prabin-007' },
     { label: 'Codeforces', url: 'https://codeforces.com/profile/prabin.nits' },
   ],
-}
-
-// Contact form delivery. Get a FREE access key at https://web3forms.com
-// (just enter your email — no signup, no server needed). Paste it here and the
-// form starts emailing you every submission. Left blank, the form is disabled.
-export const contact = {
-  web3formsKey: '',
 }
 
 export const projects = [
