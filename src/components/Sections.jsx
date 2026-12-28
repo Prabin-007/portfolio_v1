@@ -334,8 +334,9 @@ export function Contact() {
 
     setStatus('sending'); setMsg('')
     try {
-      // FormSubmit relays the message to profile.email — no API key or server needed.
-      const res = await fetch(`https://formsubmit.co/ajax/${profile.email}`, {
+      // FormSubmit relays the message to the owner's email — no API key needed.
+      // Uses the form ID (not the naked email) so the address stays private.
+      const res = await fetch(`https://formsubmit.co/ajax/${profile.formsubmitId}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({

@@ -12,6 +12,10 @@ export const profile = {
   ],
   email: 'prabinprasad08@gmail.com',
   resumeUrl: '/resume.pdf',
+  // FormSubmit form ID (from the activation email) — hides the real email and
+  // relays contact-form messages to it. Activate the form via the email once
+  // per domain (localhost now; again after deploying to the live URL).
+  formsubmitId: '428559034dba9763b189598701055704',
   // Social profiles — shown as their own stacked list in Contact.
   socials: [
     { label: 'LinkedIn', url: 'https://linkedin.com/in/prabin-prasad-802225320' },
