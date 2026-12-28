@@ -24,7 +24,7 @@ export default function Villain() {
   return (
     <div className={`villain ${show ? 'is-show' : ''}`} aria-hidden="true">
       <div className="villain__bubble">
-        Finally — a worthy developer. Our commits will be legendary. Contact me.
+        Finally — a worthy developer. Our commits will be legendary.
       </div>
       <div className="villain__float">
         <img src="/ally.png" alt="" className="villain__img" />

@@ -32,7 +32,7 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
-#about, #projects, #skills, #exploring, #education, #hobbies, #contact { scroll-margin-top: 82px; }
+#about, #projects, #experience, #skills, #exploring, #education, #hobbies, #contact { scroll-margin-top: 82px; }
 
 .sr-only {
   position: absolute;

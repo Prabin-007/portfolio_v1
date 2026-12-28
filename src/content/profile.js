@@ -7,10 +7,11 @@ export const profile = {
   tagline:
     'I build web apps end to end — and the odd game or AI tool on the side. CSE undergrad at NIT Silchar, competitive programmer by habit.',
   bio: [
-    "I'm Prabin, a Computer Science undergrad at NIT Silchar. I build full-stack web applications, and I like taking an idea all the way from a blank repo to something deployed and usable.",
-    'Away from product work I spend time on data structures and competitive programming, which keeps the problem-solving sharp. Based in Tinsukia, Assam.',
+    "I'm Prabin, a Computer Science undergrad at NIT Silchar. I build full-stack web applications and AI applications, and I like taking an idea all the way from a blank repo to something deployed and usable.",
+    'Away from product work I live in competitive programming — 1700+ on LeetCode, 2★ on CodeChef, and 800+ problems solved across platforms. Based in Tinsukia, Assam.',
   ],
   email: 'prabinprasad08@gmail.com',
+  phone: '+91 7002440146',
   // Social profiles — shown as their own stacked list in Contact.
   socials: [
     { label: 'LinkedIn', url: 'https://linkedin.com/in/prabin-prasad-802225320' },
@@ -42,17 +43,25 @@ export const projects = [
     demo: 'https://arogyalinkfrontend.vercel.app',
   },
   {
+    title: 'HireMetrics',
+    description:
+      'An AI resume ATS optimizer: scores a resume against a job description, flags missing keywords and suggests fixes with LLMs (OpenRouter). Resume text parsed via PDF.js; cut review time ~60%.',
+    tags: ['React', 'Node.js', 'LLM', 'OpenRouter'],
+    repo: 'https://github.com/Prabin-007/HireMetrics',
+    demo: 'https://hire-metrics-woad.vercel.app',
+  },
+  {
     title: 'Local AI Assistant',
     description:
-      'A local AI assistant built from scratch, running models through Ollama (qwen3:4b) — no cloud API needed.',
-    tags: ['Python', 'Ollama', 'LLM'],
+      'A local LLM agent in Python (Ollama / qwen3:4b): token streaming, multi-step tool calling, and a RAG pipeline over policy docs with cosine-similarity retrieval and source-cited answers.',
+    tags: ['Python', 'Ollama', 'RAG', 'LLM'],
     repo: 'https://github.com/Prabin-007/AI_assistant_v1',
     demo: '',
   },
   {
     title: 'Blog-Verse',
     description:
-      'A blogging platform on the MERN stack: authentication, post creation and a live deployment.',
+      'A MERN blogging platform with JWT auth and REST CRUD APIs, plus LLM-powered grammar correction and summarization to speed up editing.',
     tags: ['MongoDB', 'Express', 'React', 'Node.js'],
     repo: 'https://github.com/Prabin-007/Blog-Verse',
     demo: 'https://blog-verse-pink.vercel.app',
@@ -68,11 +77,28 @@ export const projects = [
 ]
 
 export const skills = [
-  { group: 'Languages', icon: 'code', items: ['C', 'C++', 'Python', 'JavaScript', 'TypeScript'] },
-  { group: 'Frontend', icon: 'window', items: ['React', 'SvelteKit', 'Tailwind', 'Vite', 'HTML', 'CSS'] },
-  { group: 'Backend', icon: 'server', items: ['Node.js', 'Express', 'FastAPI'] },
-  { group: 'Data & Cloud', icon: 'database', items: ['MongoDB', 'MySQL', 'Supabase', 'Firebase', 'Prisma'] },
-  { group: 'Tools', icon: 'tool', items: ['Git', 'Linux', 'Postman', 'VS Code'] },
+  { group: 'Languages', icon: 'code', items: ['C++', 'C', 'Python', 'JavaScript', 'TypeScript'] },
+  { group: 'Web', icon: 'window', items: ['React', 'SvelteKit', 'Node.js', 'Express', 'Tailwind', 'Vite', 'HTML', 'CSS'] },
+  { group: 'Databases', icon: 'database', items: ['MongoDB', 'MySQL', 'Supabase', 'Firebase', 'Prisma'] },
+  { group: 'AI & Dev Tools', icon: 'ai', items: ['Ollama', 'RAG', 'Embeddings', 'LLMs', 'Prompt Engineering', 'Claude Code', 'GitHub Copilot', 'OpenRouter'] },
+  { group: 'Core Concepts', icon: 'concept', items: ['OOP', 'DSA', 'OS', 'DBMS', 'Computer Networks', 'Machine Learning', 'JWT Auth'] },
+  { group: 'Tools', icon: 'tool', items: ['Git', 'GitHub', 'VS Code', 'CMake', 'SFML', 'Vercel', 'Render', 'Linux', 'Postman'] },
+]
+
+// Work & leadership experience, newest first.
+export const experience = [
+  {
+    period: '2026 ',
+    title: 'Full-Stack Developer · Tecnoesis',
+    place: 'NIT Silchar',
+    text: "Building the official website for Tecnoesis, NIT Silchar's annual tech fest (thousands of participants): SvelteKit (Svelte 5) frontend and Supabase backend/auth, with event registration, scheduling and an admin dashboard.",
+  },
+  {
+    period: 'Leadership',
+    title: 'NIT-CIT Head · Gyansagar',
+    place: 'Social Service Club, NIT Silchar',
+    text: 'Led a 2-month computer-literacy program for underprivileged students and villagers (typing, MS Office, email) — scheduling, instruction and exams; graduates secured typist and data-entry jobs.',
+  },
 ]
 
 // Newest first.
@@ -81,13 +107,13 @@ export const education = [
     period: '2024 – 2028',
     title: 'B.Tech · Computer Science & Engineering',
     place: 'NIT Silchar',
-    text: 'Undergraduate degree, with a focus on systems, data structures and full-stack development.',
+    text: 'CGPA 8.70. Focus on systems, data structures and full-stack development.',
   },
   {
-    period: 'TODO',
-    title: 'Higher Secondary',
-    place: 'TODO — your school',
-    text: 'TODO — stream, board and anything worth noting. Edit or delete this entry.',
+    period: '2022 – 2024',
+    title: 'Higher Secondary (HSC)',
+    place: 'Tinsukia College, Assam',
+    text: 'Science stream — 81.33%.',
   },
 ]
 

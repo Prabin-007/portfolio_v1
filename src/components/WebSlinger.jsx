@@ -8,13 +8,14 @@ const LINES = {
   top: "Scroll down — I'll show you around.",
   about: "Here's who you're dealing with.",
   projects: 'Stuff I have actually shipped.',
+  experience: "Where I've shipped and led.",
   skills: 'The tools in my belt.',
   exploring: 'What I am leveling up next.',
   education: 'Where I am learning the craft.',
   hobbies: 'What I do when I log off.',
   contact: 'Lets Connect.',
 }
-const ORDER = ['top', 'about', 'projects', 'skills', 'exploring', 'education', 'hobbies', 'contact']
+const ORDER = ['top', 'about', 'projects', 'experience', 'skills', 'exploring', 'education', 'hobbies', 'contact']
 
 export default function WebSlinger() {
   const [section, setSection] = useState('top')

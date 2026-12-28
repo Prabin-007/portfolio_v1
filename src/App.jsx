@@ -4,7 +4,7 @@ import WebSlinger from './components/WebSlinger.jsx'
 import Villain from './components/Villain.jsx'
 import LevelMap from './components/LevelMap.jsx'
 import ScrollTop from './components/ScrollTop.jsx'
-import { About, Contact, Education, Exploring, Hobbies, Projects, Skills } from './components/Sections.jsx'
+import { About, Contact, Education, Experience, Exploring, Hobbies, Projects, Skills } from './components/Sections.jsx'
 
 // Top-level page. A faint star layer sits behind everything; the pixel
 // web-slinger hangs over the top corner and guides you as you scroll.
@@ -22,6 +22,7 @@ export default function App() {
         <main id="main">
           <About />
           <Projects />
+          <Experience />
           <Skills />
           <Exploring />
           <Education />

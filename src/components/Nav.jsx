@@ -6,6 +6,7 @@ import { profile } from '../content/profile.js'
 const SECTIONS = [
   { id: 'about', label: 'About' },
   { id: 'projects', label: 'Projects' },
+  { id: 'experience', label: 'Experience' },
   { id: 'skills', label: 'Skills' },
   { id: 'exploring', label: 'Exploring' },
   { id: 'education', label: 'Education' },

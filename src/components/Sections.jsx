@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { contact, education, exploring, hobbies, profile, projects, skills } from '../content/profile.js'
+import { contact, education, experience, exploring, hobbies, profile, projects, skills } from '../content/profile.js'
 import Pixel from './Pixel.jsx'
 
 // Brand logos come from the Simple Icons CDN (no dependency). Map a label to
@@ -12,6 +12,7 @@ const SLUGS = {
   git: 'git', linux: 'linux', postman: 'postman', ollama: 'ollama',
   github: 'github', leetcode: 'leetcode', codeforces: 'codeforces',
   instagram: 'instagram', facebook: 'facebook',
+  cmake: 'cmake', vercel: 'vercel', render: 'render', 'github copilot': 'githubcopilot',
 }
 // Logos that are near-black get forced to a light colour so they read on black.
 const DARK = new Set(['express', 'prisma', 'ollama', 'github'])
@@ -121,6 +122,19 @@ const GROUP_ICONS = {
     </>
   ),
   tool: <path d="M15 7a3.5 3.5 0 0 0-4.6 4.6L4 18l2 2 6.4-6.4A3.5 3.5 0 0 0 17 9l-2.3 2.3-1.7-1.7L15.3 7z" />,
+  ai: (
+    <>
+      <rect x="6" y="6" width="12" height="12" rx="2" />
+      <circle cx="12" cy="12" r="2.5" />
+      <path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3" />
+    </>
+  ),
+  concept: (
+    <>
+      <path d="M12 3a6 6 0 0 0-3.5 10.9c.4.3.5.7.5 1.1v1h6v-1c0-.4.1-.8.5-1.1A6 6 0 0 0 12 3z" />
+      <path d="M9 19h6M10 22h4" />
+    </>
+  ),
 }
 function GroupIcon({ name }) {
   return (
@@ -232,6 +246,25 @@ export function Exploring() {
           </div>
         ))}
       </div>
+    </section>
+  )
+}
+
+export function Experience() {
+  return (
+    <section id="experience" className="section" aria-labelledby="experience-title">
+      <Head id="experience" title="Experience" blurb="Where I have been building and leading." />
+      <ol className="timeline">
+        {experience.map((e) => (
+          <li key={e.period + e.title} className="timeline__item">
+            <p className="timeline__period">{e.period}</p>
+            <h3 className="card__title">
+              {e.title} <span className="muted">· {e.place}</span>
+            </h3>
+            <p>{e.text}</p>
+          </li>
+        ))}
+      </ol>
     </section>
   )
 }
@@ -352,8 +385,11 @@ export function Contact() {
         </form>
 
         <aside className="contact__aside panel">
-          <p className="muted">Prefer email?</p>
+          <p className="muted">Prefer email or a call?</p>
           <p><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
+          {profile.phone && (
+            <p><a href={`tel:${profile.phone.replace(/\s/g, '')}`}>{profile.phone}</a></p>
+          )}
           <LinkGroup title="Socials" items={profile.socials} />
           <LinkGroup title="Coding profiles" items={profile.coding} />
         </aside>
