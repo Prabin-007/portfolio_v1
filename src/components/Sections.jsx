@@ -133,12 +133,12 @@ export function Skills() {
     <section id="skills" className="section" aria-labelledby="skills-title">
       <Head id="skills" title="Skills" blurb="The languages, frameworks and tools I work with." />
       <div className="grid">
-        {skills.map((s) => (
+        {skills.map((s, i) => (
           <div key={s.group} className="panel">
             <div className="skill-head">
               <span className="tile"><Icon label={`group:${s.icon}`} size={21} /></span>
               <h3 className="card__title">{s.group}</h3>
-              <span className="skill-count">{String(s.items.length).padStart(2, '0')}</span>
+              <span className="skill-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
             </div>
             <div className="chips">
               {s.items.map((item) => (

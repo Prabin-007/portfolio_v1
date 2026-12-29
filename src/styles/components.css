@@ -168,7 +168,7 @@
 }
 #projects .card__links a:hover { background-size: 100% 1px; }
 
-/* ---------- Skills: icon tile + title + count ---------- */
+/* ---------- Skills: icon tile + title + group number ---------- */
 .skill-head { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1.1rem; }
 .tile {
   flex: none;
@@ -180,7 +180,7 @@
   border-radius: var(--radius-sm);
 }
 .skill-head .card__title { margin: 0; flex: 1; }
-.skill-count {
+.skill-num {
   font-family: var(--font-mono);
   font-size: 0.78rem;
   color: var(--muted);
