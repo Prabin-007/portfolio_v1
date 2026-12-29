@@ -76,7 +76,7 @@ export const projects = [
     description:
       'The site you are on: a game-style portfolio with a loading screen, a level map whose explorer follows your scroll, and pixel characters that comment on each section. Built without a UI or animation library.',
     tags: ['React', 'Vite', 'JavaScript', 'CSS'],
-    repo: '', // add once the repo is on GitHub
+    repo: 'https://github.com/Prabin-007/portfolio_v1',
     demo: '',
   },
 ]

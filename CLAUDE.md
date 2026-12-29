@@ -10,7 +10,7 @@ Prabin Prasad's personal portfolio: a single-page React 19 + Vite site in plain 
 ## Working with the user
 
 - They edit files by hand between messages, mostly `profile.js` and `components.css`. Re-read a file before changing it, and keep their edits.
-- Commit only when asked. Never push or deploy without asking.
+- Commit only when asked. Never push or deploy without asking. The GitHub repo (`Prabin-007/portfolio_v1`) is public, so nothing private belongs in a commit.
 - Every claim on the site must be true, because it gets discussed in interviews. Don't invent skills, dates, numbers or links; ask, or leave the field empty.
 - Keep the phone number off the site. They had it removed.
 
@@ -64,5 +64,5 @@ It posts to FormSubmit using `formsubmitId` in `profile.js`. The ID is public by
 
 ## Not done yet
 
-- No GitHub remote and not deployed. `netlify.toml` is ready, and Vercel needs no config.
-- After deploying: add `repo` and `demo` to the "This Portfolio" project, and activate the contact form on the live domain.
+- Not deployed. `netlify.toml` is ready, and Vercel needs no config.
+- After deploying: add `demo` to the "This Portfolio" project, and activate the contact form on the live domain.
