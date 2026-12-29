@@ -81,6 +81,21 @@ const FILM = [
   'XoXoXoXoXoXX',
   'XXXXXXXXXXXX',
 ]
+const MOUNTAINS = [
+  '..........SS',
+  '....W.....SS',
+  '...WWW......',
+  '..WMWMM.W...',
+  '..MMMMMWWW..',
+  '.MMMMMMMMMM.',
+  'MMMMMMMMMMMM',
+  'GGGGGGGGGGGG',
+]
+const HOBBY_ICONS = {
+  gaming: { rows: INVADER, colors: { X: '#7ee08a' }, title: 'Pixel space invader' },
+  cinema: { rows: FILM, colors: { X: '#6b7078', o: '#050506', F: '#c8a24b' }, title: 'Pixel film strip' },
+  travel: { rows: MOUNTAINS, colors: { S: '#f2c14e', W: '#ededf0', M: '#6f8fb0', G: '#7ee08a' }, title: 'Pixel mountains' },
+}
 
 // --- Sections ----------------------------------------------------------------
 
@@ -194,11 +209,7 @@ export function Hobbies() {
         {hobbies.map((h) => (
           <div key={h.title} className="panel hobby">
             <span className="hobby__icon">
-              {h.kind === 'gaming' ? (
-                <Pixel rows={INVADER} colors={{ X: '#7ee08a' }} className="hobby__pixel" title="Pixel space invader" />
-              ) : (
-                <Pixel rows={FILM} colors={{ X: '#6b7078', o: '#050506', F: '#c8a24b' }} className="hobby__pixel" title="Pixel film strip" />
-              )}
+              <Pixel {...HOBBY_ICONS[h.kind]} className="hobby__pixel" />
             </span>
             <div>
               <h3 className="card__title">{h.title}</h3>

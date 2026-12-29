@@ -124,7 +124,7 @@ export const education = [
   },
 ]
 
-// `kind` picks the pixel icon in Sections.jsx: 'gaming' or 'cinema'.
+// `kind` picks the pixel icon from HOBBY_ICONS in Sections.jsx.
 export const hobbies = [
   {
     kind: 'gaming',
@@ -135,6 +135,11 @@ export const hobbies = [
     kind: 'cinema',
     title: 'Cinephile',
     text: 'A dedicated film watcher. I pay attention to how stories are built, shot and paced, and borrow that sense of craft in what I make.',
+  },
+  {
+    kind: 'travel',
+    title: 'Travelling',
+    text: 'I like seeing new places, trying the local food and meeting people along the way. Time away from the screen is often when the best ideas show up.',
   },
 ]
 
