@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { profile } from '../content/profile.js'
+import { useActiveSection } from '../hooks/useActiveSection.js'
 
 // Sections the nav links to. The ids must match the <section id="..."> in
 // Sections.jsx.
@@ -13,39 +14,11 @@ const SECTIONS = [
   { id: 'hobbies', label: 'Hobbies' },
   { id: 'contact', label: 'Contact' },
 ]
+const IDS = SECTIONS.map((s) => s.id)
 
 export default function Nav() {
-  const [active, setActive] = useState('') // id of the section in view
+  const active = useActiveSection(IDS)
   const [open, setOpen] = useState(false) // mobile menu open?
-
-  // Highlight the current section deterministically: the last section whose top
-  // has passed the viewport's upper-middle line (reliable where a thin
-  // IntersectionObserver band can get "stuck" on one section).
-  useEffect(() => {
-    const ids = SECTIONS.map((s) => s.id)
-    const pick = () => {
-      const mid = window.scrollY + window.innerHeight * 0.4
-      let current = ''
-      for (const id of ids) {
-        const el = document.getElementById(id)
-        if (el && el.getBoundingClientRect().top + window.scrollY <= mid) current = id
-      }
-      setActive(current)
-    }
-    let ticking = false
-    const onScroll = () => {
-      if (ticking) return
-      ticking = true
-      requestAnimationFrame(() => { pick(); ticking = false })
-    }
-    pick()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll, { passive: true })
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
-    }
-  }, [])
 
   return (
     <nav className="nav" aria-label="Primary">

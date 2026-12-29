@@ -1,6 +1,6 @@
 /* Component styles: nav, hero (title screen), cards, hobbies, education,
-   contact form, the pixel web-slinger, and the scroll-to-top button.
-   Motion is confined to the hero boot, the web-slinger, and hover/action
+   contact form, the two pixel characters, and the scroll-to-top button.
+   Motion is confined to the hero intro, the characters, and hover/action
    feedback; the page itself is still. */
 
 /* ---------- Sticky nav ---------- */
@@ -78,8 +78,7 @@
   text-align: center;
   padding: 10vh 1.5rem 6vh;
 }
-.hero__bezel { position: relative; width: min(920px, 100%); }
-.tick { display: none; }
+.hero__inner { position: relative; width: min(920px, 100%); }
 
 .hero__role {
   font-family: var(--font-body);
@@ -119,15 +118,14 @@
   margin-top: 0.6rem;
 }
 .hero__pct { color: var(--text); }
-.hero__enter { min-width: 160px; }
+.hero__enter { min-width: 160px; transition: opacity 400ms ease, transform 400ms ease, background 150ms ease; }
 
-/* ----- The one boot sequence ----- */
+/* ----- Intro, while the loading bar runs. Enter appears when it finishes. ----- */
 .hero--boot .hero__name-inner { animation: name-wipe 560ms 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 .hero--boot .hero__role,
 .hero--boot .hero__rule,
 .hero--boot .hero__tagline { animation: arm 440ms 480ms ease-out both; }
-.hero--boot .hero__load { animation: arm 440ms 700ms ease-out both; }
-.hero--boot .hero__enter { animation: arm 440ms 1200ms ease-out both; }
+.hero--boot .hero__enter { opacity: 0; visibility: hidden; transform: translateY(8px); }
 
 @keyframes name-wipe {
   from { clip-path: inset(0 100% 0 0); transform: translateY(8px); }
@@ -180,9 +178,7 @@
   background: var(--surface-2);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  color: var(--gold);
 }
-.tile__icon { width: 21px; height: 21px; }
 .skill-head .card__title { margin: 0; flex: 1; }
 .skill-count {
   font-family: var(--font-mono);
@@ -251,8 +247,6 @@
 .form__status { font-size: 0.92rem; margin: 0.2rem 0 0; min-height: 1.3em; }
 .form__status--error { color: #ff8a8a; }
 .form__status--success { color: var(--green); }
-.form__note { font-size: 0.82rem; color: var(--muted); margin: 0.3rem 0 0; }
-.form__note code { color: var(--gold); font-family: var(--font-mono); }
 
 .contact__aside { display: flex; flex-direction: column; gap: 0.6rem; }
 .contact__resume { align-self: flex-start; margin: 0.4rem 0 0.2rem; }

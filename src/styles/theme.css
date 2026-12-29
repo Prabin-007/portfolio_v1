@@ -1,5 +1,6 @@
 /* Design tokens — "alive and clean" on black.
-   Warm gold accent on a true-black base, rounded elevated surfaces. */
+   Lime accent on a near-black base, rounded elevated surfaces.
+   (The accent variable is still called --gold from an earlier palette.) */
 
 :root {
   --bg: #050506;          /* near-true black */
@@ -147,16 +148,7 @@ a { color: var(--gold); text-underline-offset: 3px; }
   border-radius: 999px;
   padding: 0.4rem 0.85rem;
 }
-.tag::before {
-  content: '';
-  width: 6px; height: 6px;
-  border-radius: 50%;
-  background: var(--gold);
-  flex: none;
-}
-/* chips that carry a brand logo drop the dot */
-.tag--icon::before { display: none; }
-.tech-ic { display: block; flex: none; }
+.icon { display: block; flex: none; }
 
 /* social / coding links with a logo, in stacked labelled groups */
 .sociallink {

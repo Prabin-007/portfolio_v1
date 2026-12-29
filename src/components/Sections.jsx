@@ -1,72 +1,20 @@
 import { useState } from 'react'
 import { education, experience, exploring, hobbies, profile, projects, skills } from '../content/profile.js'
+import Icon from './Icons.jsx'
 import Pixel from './Pixel.jsx'
 
-// Brand logos come from the Simple Icons CDN (no dependency). Map a label to
-// its slug; anything not listed just shows the little accent dot instead.
-const SLUGS = {
-  c: 'c', 'c++': 'cplusplus', python: 'python', javascript: 'javascript', typescript: 'typescript',
-  react: 'react', sveltekit: 'svelte', tailwind: 'tailwindcss', vite: 'vite', html: 'html5', css: 'css',
-  'node.js': 'nodedotjs', express: 'express', fastapi: 'fastapi',
-  mongodb: 'mongodb', mysql: 'mysql', supabase: 'supabase', firebase: 'firebase', prisma: 'prisma', postgresql: 'postgresql',
-  git: 'git', linux: 'linux', postman: 'postman', ollama: 'ollama',
-  github: 'github', leetcode: 'leetcode', codeforces: 'codeforces',
-  instagram: 'instagram', facebook: 'facebook',
-  cmake: 'cmake', vercel: 'vercel', render: 'render', 'github copilot': 'githubcopilot',
-}
-// Logos that are near-black get forced to a light colour so they read on black.
-const DARK = new Set(['express', 'prisma', 'ollama', 'github'])
-function iconUrl(name) {
-  const slug = SLUGS[name.toLowerCase()]
-  if (!slug) return null
-  return `https://cdn.simpleicons.org/${slug}` + (DARK.has(slug) ? '/e6e6e6' : '')
-}
+// --- Small shared pieces -----------------------------------------------------
 
-// Brands the Simple Icons CDN no longer serves get an inline SVG instead.
-// (LinkedIn was removed from Simple Icons, so it 404s there.)
-const INLINE_ICONS = {
-  linkedin: {
-    color: '#0A66C2',
-    path: 'M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z',
-  },
-}
-// Renders a brand logo: inline SVG when we have one, else the CDN image.
-function BrandIcon({ label, size = 16 }) {
-  const inline = INLINE_ICONS[label.toLowerCase()]
-  if (inline) {
-    return (
-      <svg className="tech-ic" width={size} height={size} viewBox="0 0 24 24" fill={inline.color} aria-hidden="true">
-        <path d={inline.path} />
-      </svg>
-    )
-  }
-  const url = iconUrl(label)
-  if (!url) return null
-  return (
-    <img className="tech-ic" src={url} alt="" width={size} height={size} loading="lazy"
-      onError={(e) => e.currentTarget.remove()} />
-  )
-}
-
-// A tech chip, with a brand logo when we have one.
+// A skill or technology, with its icon.
 function Chip({ label }) {
-  const url = iconUrl(label)
-  return (
-    <span className={`tag ${url ? 'tag--icon' : ''}`}>
-      {url && (
-        <img className="tech-ic" src={url} alt="" width="15" height="15" loading="lazy"
-          onError={(e) => e.currentTarget.remove()} />
-      )}
-      {label}
-    </span>
-  )
+  return <span className="tag"><Icon label={label} />{label}</span>
 }
 
 // A single social/coding link with its brand logo.
 function ProfileLink({ label, url }) {
   return (
     <a className="sociallink" href={url} target="_blank" rel="noreferrer">
-      <BrandIcon label={label} size={16} />
+      <Icon label={label} />
       {label}
     </a>
   )
@@ -86,8 +34,6 @@ function LinkGroup({ title, items }) {
   )
 }
 
-// --- Small shared pieces -----------------------------------------------------
-
 // A section heading plus a short description, the "clean editorial" header.
 function Head({ id, title, blurb }) {
   return (
@@ -98,50 +44,20 @@ function Head({ id, title, blurb }) {
   )
 }
 
-// Line icons for the skill group tiles.
-const GROUP_ICONS = {
-  code: <path d="M8 9l-3 3 3 3M16 9l3 3-3 3" />,
-  window: (
-    <>
-      <rect x="4" y="5" width="16" height="14" rx="2" />
-      <path d="M4 9.5h16" />
-    </>
-  ),
-  server: (
-    <>
-      <rect x="4" y="5" width="16" height="6" rx="1.5" />
-      <rect x="4" y="13" width="16" height="6" rx="1.5" />
-      <path d="M7.5 8h.01M7.5 16h.01" />
-    </>
-  ),
-  database: (
-    <>
-      <ellipse cx="12" cy="6" rx="7" ry="3" />
-      <path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6" />
-      <path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3" />
-    </>
-  ),
-  tool: <path d="M15 7a3.5 3.5 0 0 0-4.6 4.6L4 18l2 2 6.4-6.4A3.5 3.5 0 0 0 17 9l-2.3 2.3-1.7-1.7L15.3 7z" />,
-  ai: (
-    <>
-      <rect x="6" y="6" width="12" height="12" rx="2" />
-      <circle cx="12" cy="12" r="2.5" />
-      <path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3" />
-    </>
-  ),
-  concept: (
-    <>
-      <path d="M12 3a6 6 0 0 0-3.5 10.9c.4.3.5.7.5 1.1v1h6v-1c0-.4.1-.8.5-1.1A6 6 0 0 0 12 3z" />
-      <path d="M9 19h6M10 22h4" />
-    </>
-  ),
-}
-function GroupIcon({ name }) {
+// A dated list, used by Experience and Education.
+function Timeline({ items }) {
   return (
-    <svg className="tile__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {GROUP_ICONS[name]}
-    </svg>
+    <ol className="timeline">
+      {items.map((e) => (
+        <li key={e.title} className="timeline__item">
+          <p className="timeline__period">{e.period}</p>
+          <h3 className="card__title">
+            {e.title} <span className="muted">· {e.place}</span>
+          </h3>
+          <p>{e.text}</p>
+        </li>
+      ))}
+    </ol>
   )
 }
 
@@ -172,7 +88,7 @@ export function About() {
   return (
     <section id="about" className="section" aria-labelledby="about-title">
       <Head id="about" title="About" blurb="A quick introduction." />
-      <div className="panel panel--wide">
+      <div className="panel">
         {profile.bio.map((para) => (
           <p key={para}>{para}</p>
         ))}
@@ -195,14 +111,16 @@ export function Projects() {
                 <Chip key={t} label={t} />
               ))}
             </div>
-            <div className="card__links">
-              {p.repo && (
-                <a href={p.repo} target="_blank" rel="noreferrer">Repository</a>
-              )}
-              {p.demo && (
-                <a href={p.demo} target="_blank" rel="noreferrer">Live demo</a>
-              )}
-            </div>
+            {(p.repo || p.demo) && (
+              <div className="card__links">
+                {p.repo && (
+                  <a href={p.repo} target="_blank" rel="noreferrer">Repository</a>
+                )}
+                {p.demo && (
+                  <a href={p.demo} target="_blank" rel="noreferrer">Live demo</a>
+                )}
+              </div>
+            )}
           </article>
         ))}
       </div>
@@ -218,7 +136,7 @@ export function Skills() {
         {skills.map((s) => (
           <div key={s.group} className="panel">
             <div className="skill-head">
-              <span className="tile"><GroupIcon name={s.icon} /></span>
+              <span className="tile"><Icon label={`group:${s.icon}`} size={21} /></span>
               <h3 className="card__title">{s.group}</h3>
               <span className="skill-count">{String(s.items.length).padStart(2, '0')}</span>
             </div>
@@ -254,17 +172,7 @@ export function Experience() {
   return (
     <section id="experience" className="section" aria-labelledby="experience-title">
       <Head id="experience" title="Experience" blurb="Where I have been building and leading." />
-      <ol className="timeline">
-        {experience.map((e) => (
-          <li key={e.period + e.title} className="timeline__item">
-            <p className="timeline__period">{e.period}</p>
-            <h3 className="card__title">
-              {e.title} <span className="muted">· {e.place}</span>
-            </h3>
-            <p>{e.text}</p>
-          </li>
-        ))}
-      </ol>
+      <Timeline items={experience} />
     </section>
   )
 }
@@ -273,17 +181,7 @@ export function Education() {
   return (
     <section id="education" className="section" aria-labelledby="education-title">
       <Head id="education" title="Education" blurb="Where I am studying." />
-      <ol className="timeline">
-        {education.map((e) => (
-          <li key={e.period + e.title} className="timeline__item">
-            <p className="timeline__period">{e.period}</p>
-            <h3 className="card__title">
-              {e.title} <span className="muted">· {e.place}</span>
-            </h3>
-            <p>{e.text}</p>
-          </li>
-        ))}
-      </ol>
+      <Timeline items={education} />
     </section>
   )
 }

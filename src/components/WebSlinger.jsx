@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useActiveSection } from '../hooks/useActiveSection.js'
 
 // Guide: the user's own pixel-art boy in a black hoodie (public/guide.png).
 // He sits in the top-right corner and comments on whichever section you view.
@@ -15,40 +15,10 @@ const LINES = {
   hobbies: 'What I do when I log off.',
   contact: 'Lets Connect.',
 }
-const ORDER = ['top', 'about', 'projects', 'experience', 'skills', 'exploring', 'education', 'hobbies', 'contact']
+const IDS = Object.keys(LINES)
 
 export default function WebSlinger() {
-  const [section, setSection] = useState('top')
-
-  // Deterministic section tracking: the current section is the last one whose
-  // top has passed the viewport's upper-middle line.
-  useEffect(() => {
-    const pick = () => {
-      const mid = window.scrollY + window.innerHeight * 0.4
-      let current = 'top'
-      for (const id of ORDER) {
-        const el = document.getElementById(id)
-        if (el && el.getBoundingClientRect().top + window.scrollY <= mid) current = id
-      }
-      setSection(current)
-    }
-    let ticking = false
-    const onScroll = () => {
-      if (ticking) return
-      ticking = true
-      requestAnimationFrame(() => {
-        pick()
-        ticking = false
-      })
-    }
-    pick()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll, { passive: true })
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
-    }
-  }, [])
+  const section = useActiveSection(IDS) || 'top'
 
   return (
     <div className="slinger">

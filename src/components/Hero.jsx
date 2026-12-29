@@ -1,84 +1,59 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { profile } from '../content/profile.js'
 
-// The hero IS the title screen. On the first visit this session it plays one
-// short boot sequence (frame draws in, name wipes on, load bar fills, Enter
-// arms); after that it renders the final state at once. The whole thing is
-// skippable and honours reduced-motion.
-const STORAGE_KEY = 'booted'
+// How long the loading bar takes, in milliseconds.
+const LOAD_MS = 3000
 
+// The hero is the title screen. On every page load the bar fills from 0 to
+// 100%, then the Enter button appears. Any key or click skips it. The bar is a
+// timed intro, not a measure of real downloads.
 export default function Hero() {
-  const reduce =
-    typeof window !== 'undefined' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
-  // "booting" is true only on the first visit of the session, and never when
-  // the visitor asked for reduced motion.
-  const [booting, setBooting] = useState(() => {
-    if (reduce) return false
-    return typeof window !== 'undefined' && !sessionStorage.getItem(STORAGE_KEY)
-  })
-  const [progress, setProgress] = useState(booting ? 0 : 100)
-  const raf = useRef(0)
-
-  function finish() {
-    if (typeof window !== 'undefined') sessionStorage.setItem(STORAGE_KEY, '1')
-    cancelAnimationFrame(raf.current)
-    setProgress(100)
-    setBooting(false)
-  }
+  // Visitors who ask their system for reduced motion skip the intro.
+  const [progress, setProgress] = useState(() =>
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 100 : 0,
+  )
+  const loading = progress < 100
 
   useEffect(() => {
-    if (!booting) return
-
-    // Count the load bar up over ~1.3s. The percentage is real boot progress,
-    // so showing it in a mono readout is data, not decoration.
-    const DURATION = 1300
-    const start = performance.now()
+    if (!loading) return
+    let frame
+    let start
     const tick = (now) => {
-      const pct = Math.min(((now - start) / DURATION) * 100, 100)
-      setProgress(pct)
-      if (pct < 100) raf.current = requestAnimationFrame(tick)
-      else sessionStorage.setItem(STORAGE_KEY, '1')
+      start ??= now
+      const t = Math.min((now - start) / LOAD_MS, 1)
+      // Ease in and out, so it speeds up and then settles like a real loader.
+      setProgress(100 * t * t * (3 - 2 * t))
+      if (t < 1) frame = requestAnimationFrame(tick)
     }
-    raf.current = requestAnimationFrame(tick)
+    frame = requestAnimationFrame(tick)
 
-    // Any key or click skips straight to the end.
-    const skip = () => finish()
+    const skip = () => setProgress(100)
     window.addEventListener('keydown', skip)
     window.addEventListener('pointerdown', skip)
     return () => {
-      cancelAnimationFrame(raf.current)
+      cancelAnimationFrame(frame)
       window.removeEventListener('keydown', skip)
       window.removeEventListener('pointerdown', skip)
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [booting])
+  }, [loading])
 
   return (
-    <header id="top" className={`hero ${booting ? 'hero--boot' : ''}`}>
-      <div className="hero__bezel">
-        {/* registration ticks — the machined corner detail */}
-        <span className="tick tick--tl" aria-hidden="true" />
-        <span className="tick tick--br" aria-hidden="true" />
-
+    <header id="top" className={`hero ${loading ? 'hero--boot' : ''}`}>
+      <div className="hero__inner">
         <p className="hero__role">{profile.role}</p>
-
         <h1 className="hero__name">
           <span className="hero__name-inner">{profile.name}</span>
         </h1>
-
         <div className="hero__rule" aria-hidden="true" />
-
         <p className="hero__tagline">{profile.tagline}</p>
 
-        <div className="hero__load" role="group" aria-label="Loading">
+        <div className="hero__load" aria-hidden="true">
           <div className="hero__track">
             <div className="hero__fill" style={{ width: `${progress}%` }} />
           </div>
           <div className="hero__readout">
-            <span>Loading portfolio</span>
-            <span className="hero__pct">{Math.round(progress)}%</span>
+            <span>{loading ? 'Loading portfolio' : 'Ready'}</span>
+            <span className="hero__pct">{Math.floor(progress)}%</span>
           </div>
         </div>
 

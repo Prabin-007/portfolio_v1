@@ -71,15 +71,25 @@ export const projects = [
     repo: 'https://github.com/Prabin-007/ANGRY-BIRDS',
     demo: '',
   },
+  {
+    title: 'This Portfolio',
+    description:
+      'The site you are on: a game-style portfolio with a loading screen, a level map whose explorer follows your scroll, and pixel characters that comment on each section. Built without a UI or animation library.',
+    tags: ['React', 'Vite', 'JavaScript', 'CSS'],
+    repo: '', // add once the repo is on GitHub
+    demo: '',
+  },
 ]
 
+// Every item needs an icon in components/Icons.jsx.
 export const skills = [
   { group: 'Languages', icon: 'code', items: ['C++', 'C', 'Python', 'JavaScript', 'TypeScript'] },
   { group: 'Web', icon: 'window', items: ['React', 'SvelteKit', 'Node.js', 'Express', 'Tailwind', 'Vite', 'HTML', 'CSS'] },
   { group: 'Databases', icon: 'database', items: ['MongoDB', 'MySQL', 'Supabase', 'Firebase', 'Prisma'] },
   { group: 'AI & Dev Tools', icon: 'ai', items: ['Ollama', 'RAG', 'Embeddings', 'LLMs', 'Prompt Engineering', 'Claude Code', 'GitHub Copilot', 'OpenRouter'] },
   { group: 'Core Concepts', icon: 'concept', items: ['OOP', 'DSA', 'OS', 'DBMS', 'Computer Networks', 'Machine Learning', 'JWT Auth'] },
-  { group: 'Tools', icon: 'tool', items: ['Git', 'GitHub', 'VS Code', 'CMake', 'SFML', 'Vercel', 'Render', 'Linux', 'Postman'] },
+  { group: 'Cloud & DevOps', icon: 'cloud', items: ['AWS', 'Docker', 'Docker Compose', 'GitHub Actions', 'Vercel', 'Render', 'Netlify'] },
+  { group: 'Tools', icon: 'tool', items: ['Git', 'GitHub', 'VS Code', 'CMake', 'SFML', 'Linux', 'Postman'] },
 ]
 
 // Work & leadership experience, newest first.

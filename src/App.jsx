@@ -6,8 +6,8 @@ import LevelMap from './components/LevelMap.jsx'
 import ScrollTop from './components/ScrollTop.jsx'
 import { About, Contact, Education, Experience, Exploring, Hobbies, Projects, Skills } from './components/Sections.jsx'
 
-// Top-level page. A faint star layer sits behind everything; the pixel
-// web-slinger hangs over the top corner and guides you as you scroll.
+// Top-level page. A faint star layer sits behind everything; the hoodie
+// guide comments from the top corner, and the snow leopard waits at Contact.
 export default function App() {
   return (
     <>
